@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f7f4" />
+  <meta name="description" content="每天发现值得关注的 GitHub 开源项目。" />
+  <title>GitHub Daily — 每天发现好项目</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="GitHub Daily 首页">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.75-1.31-3.75-1.31-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.71 2.62 1.22 3.26.93.1-.72.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.51.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></span>
+        <span>github<span class="brand-light">daily</span><span class="brand-dot">.</span></span>
+      </a>
+      <nav><a class="nav-link active" href="#discover">发现项目</a><a class="nav-link" href="#about">关于</a></nav>
+      <a class="top-cta" href="https://github.com/trending" target="_blank" rel="noreferrer">GitHub Trending <span>↗</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> 开源世界，每日精选</div>
+          <h1>今天，有什么<br /><span>值得你点亮星星？</span></h1>
+          <p>从 GitHub 的新项目中，发现正在快速生长的灵感。<br class="desktop-break" />少一点信息噪音，多一点值得探索。</p>
+          <div class="hero-meta"><span class="meta-icon">✳</span> 近 24 小时创建 · 按 Star 总数排序 <i></i><span id="today-label">今天更新</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="orbit-dot dot-a"></div><div class="orbit-dot dot-b"></div><div class="orbit-dot dot-c"></div>
+          <div class="hero-github"><svg viewBox="0 0 24 24"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.75-1.31-3.75-1.31-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.71 2.62 1.22 3.26.93.1-.72.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.51.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></div>
+          <div class="sparkle s1">✳</div><div class="sparkle s2">✦</div><div class="sparkle s3">✳</div>
+          <div class="art-caption">BUILD IN PUBLIC <span>● LIVE</span></div>
+        </div>
+      </section>
+
+      <section class="discover" id="discover">
+        <div class="section-heading"><div><div class="section-kicker">THE DAILY DROP <span>01 / 01</span></div><h2>今日热门项目 <span class="heading-date" id="date-label"></span></h2></div><div class="results-note"><span class="live-dot"></span> 实时来自 GitHub</div></div>
+        <div class="toolbar">
+          <div class="range-tabs" role="group" aria-label="选择时间范围"><button class="range active" data-days="1">24 小时</button><button class="range" data-days="7">近 7 天</button><button class="range" data-days="30">近 30 天</button></div>
+          <label class="search"><span>⌕</span><input id="search" type="search" placeholder="搜索项目或语言..." /><kbd>⌘ K</kbd></label>
+        </div>
+        <div class="filter-row"><div class="filter-label">热门语言</div><div class="language-filters" id="language-filters"><button class="lang-chip selected" data-language="all">全部</button></div><div class="sort-label">排序 <b>★ Star 数 ↓</b></div></div>
+        <div class="status-line"><span id="status-text">正在从 GitHub 获取热门项目…</span><button id="refresh" class="refresh" aria-label="刷新">↻</button></div>
+        <div class="project-grid" id="project-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden><div>⌕</div><strong>没有找到匹配的项目</strong><span>换个关键词或试试其他语言吧。</span></div>
+        <div class="load-error" id="load-error" hidden><strong>暂时无法连接 GitHub</strong><span>可能是网络或 API 访问限制，请稍后重试。</span><button id="retry">再试一次 ↗</button></div>
+        <div class="more-row"><span>灵感每天都在发生</span><a href="https://github.com/trending" target="_blank" rel="noreferrer">在 GitHub 查看更多 <b>↗</b></a></div>
+      </section>
+
+      <section class="about-strip" id="about"><div class="profile-avatar">AX</div><div class="profile-copy"><div class="section-kicker">ABOUT THE CURATOR</div><h3>Andrew XU</h3><p>把时间留给真正有意思的项目。用 GitHub Daily 发现开源灵感。</p></div><div class="about-side"><span>MADE FOR THE CURIOUS</span><span class="about-line"></span><span>OPEN SOURCE, ALWAYS.</span></div></section>
+    </main>
+    <footer><a class="brand footer-brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.75-1.31-3.75-1.31-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.71 2.62 1.22 3.26.93.1-.72.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.51.4.35.76 1.03.76 2.08v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></span><span>github<span class="brand-light">daily</span><span class="brand-dot">.</span></span></a><span>Andrew XU <b>✳</b> © 2026</span><a href="https://github.com/trending" target="_blank" rel="noreferrer">Built on GitHub <span>↗</span></a></footer>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
