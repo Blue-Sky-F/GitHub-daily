@@ -2,6 +2,10 @@
 
 A lightweight Chinese homepage for discovering recently created GitHub repositories, plus a daily email digest.
 
+## Live site
+
+Visit **[GitHub Daily](https://Blue-Sky-F.github.io/GitHub-daily/)**.
+
 ## Preview
 
 Open `index.html` in a browser, or serve this folder with any static web server. The project list uses the public GitHub Search API. Its unauthenticated rate limit applies to the browser view.
